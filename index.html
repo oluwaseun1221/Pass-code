@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Keyforge — Password Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+  <div class="card-head">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div class="brand-name">KEYFORGE</div>
+    </div>
+    <div class="status-dot" id="statusDot">READY</div>
+  </div>
+
+  <div class="readout">
+    <div class="readout-label">Generated key</div>
+    <div class="pw-display">
+      <div class="pw-text" id="pwText">••••••••••••••••</div>
+      <button class="copy-btn" id="copyBtn" title="Copy to clipboard" aria-label="Copy password">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      </button>
+    </div>
+    <div class="meter-row">
+      <div class="meter" id="meter">
+        <div class="meter-seg"></div>
+        <div class="meter-seg"></div>
+        <div class="meter-seg"></div>
+        <div class="meter-seg"></div>
+      </div>
+      <div class="meter-text" id="meterText">— <b>0</b> bits</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div>
+      <div class="ctrl-row">
+        <span class="ctrl-label">Length</span>
+        <span class="len-value" id="lenValue">16</span>
+      </div>
+      <label for="lengthSlider" class="sr-only">Password length</label>
+      <input type="range" id="lengthSlider" min="6" max="64" value="16" aria-labelledby="lenValue" title="Password length" />
+    </div>
+
+    <div class="toggles">
+      <div class="toggle on" id="t-upper" data-key="upper"><span>A–Z</span><div class="switch"></div></div>
+      <div class="toggle on" id="t-lower" data-key="lower"><span>a–z</span><div class="switch"></div></div>
+      <div class="toggle on" id="t-digits" data-key="digits"><span>0–9</span><div class="switch"></div></div>
+      <div class="toggle on" id="t-symbols" data-key="symbols"><span>!@#$%</span><div class="switch"></div></div>
+    </div>
+
+    <div class="exclude-row" id="t-ambiguous">
+      <div>
+        <span>Exclude ambiguous</span>
+        <small>Skips il1Lo0O and similar look-alikes</small>
+      </div>
+      <div class="switch"></div>
+    </div>
+
+    <button class="generate-btn" id="generateBtn">Generate new key</button>
+  </div>
+
+  <div class="footnote">Generated locally in your browser · nothing is transmitted</div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
